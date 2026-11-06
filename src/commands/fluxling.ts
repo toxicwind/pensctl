@@ -16,24 +16,6 @@ import { PEN_ROOT } from "../root.ts";
 const SSH_HOST = process.env.FLUXLING_SSH ?? "estate";
 const RUNNER = "/home/toxic/bin/fluxling-run";
 
-// In-line fluxling python for the LOCAL-on-box path (no ssh). Reads {files,goal}
-// on stdin, runs generate_diff + smartapply against the live router :25193.
-const FLUXLING_PY = `
-import sys, json
-from fluxling.core import build_environment
-from fluxling.freeinference import generate_diff, smartapply
-data = json.load(sys.stdin)
-files = data.get("files", {})
-goal = data.get("goal", "")
-try:
-    env = build_environment(files)
-    diff = generate_diff(env, goal)
-    applied = smartapply(diff, dict(files)) if diff else None
-    json.dump({"diff": diff, "applied": applied, "error": None}, sys.stdout)
-except Exception as e:
-    json.dump({"diff": None, "applied": None, "error": str(e)[:500]}, sys.stdout)
-`;
-
 function globFiles(root: string, out: string[], maxDepth = 6): void {
   if (maxDepth < 0) return;
   for (const e of readdirSync(root, { withFileTypes: true })) {
@@ -69,10 +51,10 @@ export default function (args: string[]): number {
   console.log(`fluxling → ${localBox ? "local:" + RUNNER : SSH_HOST + ":" + RUNNER} (${targets.length} files) ${write ? "[WRITE]" : "[dry-run]"}`);
   console.log(`goal: ${goal}`);
 
-  // Local-on-box (awawr-pc): invoke the venv python in-place — NO ssh-to-self.
+  // Local-on-box (awawr-pc): invoke the fluxling RUNNER bash in-place — NO ssh.
   // Remote (dev Windows box): tunnel the payload to the box over ssh.
   const r = localBox
-    ? spawnSync("/home/toxic/fluxling-venv/bin/python", ["-c", FLUXLING_PY], { cwd: PEN_ROOT, input: payload, encoding: "utf8", timeout: 120_000 })
+    ? spawnSync("bash", [RUNNER], { cwd: PEN_ROOT, input: payload, encoding: "utf8", timeout: 120_000 })
     : spawnSync("ssh", ["-o", "BatchMode=yes", SSH_HOST, `cat > /tmp/fluxling-in.json && bash ${RUNNER} < /tmp/fluxling-in.json`], {
         cwd: PEN_ROOT, input: payload, encoding: "utf8", timeout: 120_000,
       });
