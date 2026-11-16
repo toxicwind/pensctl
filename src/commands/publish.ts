@@ -10,7 +10,7 @@ import { join } from "node:path";
 import { PEN_ROOT, sh } from "../root.ts";
 
 const ORG = process.env.PENS_PUSH_ORG ?? "toxicwind";
-const KNOWN_PENS = ["barn", "ranch", "olympus", "estate", "geode", "kelpie"];
+const KNOWN_PENS = ["barn", "ranch", "olympus", "Pens", "geode", "kelpie"];
 
 interface Product {
   name: string; collection: string; dir: string; rel: string;

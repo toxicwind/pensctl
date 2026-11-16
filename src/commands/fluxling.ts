@@ -6,14 +6,14 @@
 //
 // Usage:
 //   pensctl fluxling                                     # dry-run list + goal help
-//   pensctl fluxling --write --goal "replace 'the estate' with 'the project', keep estate-core"
+//   pensctl fluxling --write --goal "replace 'the Pens' with 'the project', keep Pens-core"
 //   pensctl fluxling --write --goal "..." --path ranch/products/onyx
 import { readdirSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { spawnSync } from "node:child_process";
 import { PEN_ROOT } from "../root.ts";
 
-const SSH_HOST = process.env.FLUXLING_SSH ?? "estate";
+const SSH_HOST = process.env.FLUXLING_SSH ?? "Pens";
 const RUNNER = "/home/toxic/bin/fluxling-run";
 
 function globFiles(root: string, out: string[], maxDepth = 6): void {

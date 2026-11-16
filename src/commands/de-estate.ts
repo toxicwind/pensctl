@@ -1,27 +1,27 @@
 #!/usr/bin/env bun
-// src/commands/de-estate.ts — remove public-unfriendly "estate" phrasing from
-// READMEs across the pens product tree. "the estate" / "for the estate" /
-// "the estate's" is private jargon; people reading a repo on GitHub won't know
+// src/commands/de-Pens.ts — remove public-unfriendly "Pens" phrasing from
+// READMEs across the pens product tree. "the Pens" / "for the Pens" /
+// "the Pens's" is private jargon; people reading a repo on GitHub won't know
 // what it means. Rewrite it to neutral public language. Bun, no shell.
 //
 // Usage:
-//   pensctl de-estate                     # dry-run: list what would change
-//   pensctl de-estate --write             # apply edits in place
-//   pensctl de-estate --write --path <gl> # restrict to a glob (e.g. ranch/products/onyx)
+//   pensctl de-Pens                     # dry-run: list what would change
+//   pensctl de-Pens --write             # apply edits in place
+//   pensctl de-Pens --write --path <gl> # restrict to a glob (e.g. ranch/products/onyx)
 import { readdirSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { PEN_ROOT } from "../root.ts";
 
-// Phrase replacements — only "estate" used as the org/ranch jargon, NOT proper
-// product names (estate-core, estate-ops, estate-bridge …) or the word itself.
+// Phrase replacements — only "Pens" used as the org/ranch jargon, NOT proper
+// product names (Pens-core, Pens-ops, Pens-bridge …) or the word itself.
 const RULE_PAIRS: [RegExp, string, string][] = [
-  [/for the estate/g, "estate-jargon", "for anyone using it"],
-  [/the estate's/g, "estate-jargon", "the project's"],
-  [/the estate, /g, "estate-jargon", "the project, "],
-  [/to the estate/g, "estate-jargon", "to the project"],
-  [/the estate's `([A-Za-z0-9_-]+)`/g, "estate-jargon", "the project's `$1`"],
-  [/an estate /g, "estate-jargon", "a project "],
-  [/the estate(?![-_])/g, "estate-jargon", "the project"],
+  [/for the Pens/g, "Pens-jargon", "for anyone using it"],
+  [/the Pens's/g, "Pens-jargon", "the project's"],
+  [/the Pens, /g, "Pens-jargon", "the project, "],
+  [/to the Pens/g, "Pens-jargon", "to the project"],
+  [/the Pens's `([A-Za-z0-9_-]+)`/g, "Pens-jargon", "the project's `$1`"],
+  [/an Pens /g, "Pens-jargon", "a project "],
+  [/the Pens(?![-_])/g, "Pens-jargon", "the project"],
 ];
 
 type Hit = { file: string; before: string; after: string; count: number };
@@ -61,8 +61,8 @@ export default function (args: string[]): number {
     }
   }
 
-  console.log(`de-estate — root ${PEN_ROOT} ${write ? "[WRITE]" : "[dry-run]"}`);
-  console.log(`scanned ${files.length} READMEs → ${hits.length} with public-facing 'estate' phrasing`);
+  console.log(`de-Pens — root ${PEN_ROOT} ${write ? "[WRITE]" : "[dry-run]"}`);
+  console.log(`scanned ${files.length} READMEs → ${hits.length} with public-facing 'Pens' phrasing`);
   for (const h of hits.slice(0, 25)) console.log(`  ${h.file} (${h.count} fix)`);
 
   if (write) {
