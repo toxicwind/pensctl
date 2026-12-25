@@ -15,7 +15,7 @@ async function main(): Promise<number> {
   return typeof mod === "function" ? await mod(args) : 0;
 }
 
-const KNOWN = ["list", "add", "de-Pens", "fluxling", "generate-ignore", "generate-yaml", "generate-pantheon", "generate-readme", "generate-pen-readmes", "generate-all", "doctor", "publish", "push"];
+const KNOWN = ["list", "add", "de-Pens", "fluxling", "generate-ignore", "generate-yaml", "generate-pantheon", "generate-readme", "generate-pen-readmes", "generate-all", "doctor", "publish", "push", "audit-gitignore", "serve"];
 
 if (!KNOWN.includes(cmd)) {
   console.error(`pensctl — modular TS CLI on ${PEN_ROOT}`);

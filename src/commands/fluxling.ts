@@ -2,7 +2,7 @@
 // src/commands/fluxling.ts — drive fluxling (NL→diff readme rewrite) from pensctl.
 // Collects target README/path files → sends them + a natural-language goal to the
 // fluxling runner on the box (ssh → awawr-pc fluxling-run, which runs generate_diff
-// + smartapply against the live rhodochrosite :25193 lane) → writes the applied diff.
+// + smartapply against the live mimetite :25193 lane) → writes the applied diff.
 //
 // Usage:
 //   pensctl fluxling                                     # dry-run list + goal help
